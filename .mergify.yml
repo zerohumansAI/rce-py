@@ -1,0 +1,19 @@
+merge_queue:
+  max_parallel_checks: 1
+queue_rules:
+  - name: default
+    queue_conditions:
+      - base = main
+    merge_conditions:
+      - check-success = ci
+    batch_size: 2
+    batch_max_wait_time: 5 min
+    merge_method: merge-batch
+pull_request_rules:
+  - name: queue
+    conditions:
+      - base = main
+    actions:
+      queue:
+conflict_resolvers:
+  - language: python
