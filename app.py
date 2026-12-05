@@ -5,7 +5,7 @@ try:
 except Exception:
     pass
 
-VERSION = 1
+VERSION = 3
 
 def a():
     return "a"
